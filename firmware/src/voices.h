@@ -36,6 +36,9 @@ void SetPadHeld(int v, bool on);
 // HOLD is floating this voice above silence, so the solver must count it
 bool HoldSustains(int v);
 
+// the delay knob crossfades its tap instead of dragging it
+void SpliceDelay();
+
 // adds into out_l/out_r, which must already hold the dry bus
 void Process(float* out_l, float* out_r, int n);
 

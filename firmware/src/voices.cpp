@@ -414,6 +414,13 @@ bool HoldSustains(int v)
     return wfc::K().hold > 0.02f;
 }
 
+// a dragged tap resamples the loop, so the delay knob splices the way a tile does
+void SpliceDelay()
+{
+    for(int i = 0; i < wfc::kVoices; i++)
+        v[i].dly_jump = true;
+}
+
 void Control(double now, float dt)
 {
     const float glide = wfc::DelayGlide();

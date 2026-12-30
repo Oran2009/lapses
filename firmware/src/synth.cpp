@@ -383,6 +383,8 @@ void SetKnob(int i, float val)
     if(i < 0 || i >= kKnobs || fabsf(k[i] - val) < 0.004f)
         return;
     k[i] = val;
+    if(i == 0)
+        voices::SpliceDelay();
     // only these reach the rules
     if(i == 0 || i == 1 || i == 2)
         wfc::RebuildRules();
